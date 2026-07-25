@@ -12,4 +12,10 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 Once done, use /code-review to review the work.
 
-Commit your work to the current branch.
+Commit your work to the current branch. Reference each implemented ticket with a
+closing keyword the tracker recognises — `Closes #2`, `closes #3` — one keyword
+per ticket, since a bare `#3` trailing a single keyword does not close anything.
+
+Then close each implemented ticket per `docs/agents/issue-tracker.md`, commenting
+with the commit that shipped it. Do not close the parent issue a set of tickets
+was split from unless every one of its children is closed.
