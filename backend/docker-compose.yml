@@ -1,0 +1,27 @@
+# Local Postgres for development and tests.
+#
+# Deliberately the same PGroonga image Kamal deploys as an accessory (ADR-0007,
+# ADR-0009): the TokenBigram tokenizer *is* the search behaviour, so tests that
+# ran against plain Postgres would prove nothing about search.
+# Pinned by digest, not by tag: "the same image Kamal deploys" is only true if the
+# reference cannot move under us. Bump this deliberately, together with the
+# accessory in the Kamal config.
+services:
+  postgres:
+    image: groonga/pgroonga:4.0.6-alpine-17@sha256:71665e330db82bb162a021c34d9ccf4bc933505bd78c65f8770eddbeaee8b3ab
+    environment:
+      POSTGRES_USER: langturbo
+      POSTGRES_PASSWORD: langturbo
+      POSTGRES_DB: langturbo
+    ports:
+      - "6543:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langturbo -d langturbo"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pgdata:
